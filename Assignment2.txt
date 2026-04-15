@@ -1,0 +1,227 @@
+1.show all the databses present in the system.
+
+show databases;
++--------------------+
+| Database           |
++--------------------+
+| company            |
+| information_schema |
+| march              |
+| mysql              |
+| performance_schema |
+| sakila             |
+| sys                |
+| world              |
++--------------------+
+8 rows in set (0.14 sec)
+
+2.create countries table 
+mysql> create table countries (country_id int,country_name varchar(50),region_id int);
+Query OK, 0 rows affected (0.51 sec)
+mysql> desc countries;
++--------------+-------------+------+-----+---------+-------+
+| Field        | Type        | Null | Key | Default | Extra |
++--------------+-------------+------+-----+---------+-------+
+| country_id   | int         | YES  |     | NULL    |       |
+| country_name | varchar(50) | YES  |     | NULL    |       |
+| region_id    | int         | YES  |     | NULL    |       |
++--------------+-------------+------+-----+---------+-------+
+how to add primary key
+mysql> alter table jobs add primary key(job_id);
+Query OK, 0 rows affected (1.24 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql>
+mysql> desc jobs;
++------------+--------------+------+-----+---------+-------+
+| Field      | Type         | Null | Key | Default | Extra |
++------------+--------------+------+-----+---------+-------+
+| job_id     | int          | NO   | PRI | NULL    |       |
+| job_title  | varchar(50)  | YES  |     | NULL    |       |
+| min_salary | decimal(8,2) | YES  |     | NULL    |       |
+| max_salary | decimal(8,2) | YES  |     | NULL    |       |
++------------+--------------+------+-----+---------+-------+
+4 rows in set (0.01 sec)
+
+job title cannot be null
+
+mysql> alter table jobs modify job_title varchar(50) not null;
+Query OK, 0 rows affected (1.19 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> desc jobs;
++------------+--------------+------+-----+---------+-------+
+| Field      | Type         | Null | Key | Default | Extra |
++------------+--------------+------+-----+---------+-------+
+| job_id     | int          | NO   | PRI | NULL    |       |
+| job_title  | varchar(50)  | NO   |     | NULL    |       |
+| min_salary | decimal(8,2) | YES  |     | NULL    |       |
+| max_salary | decimal(8,2) | YES  |     | NULL    |       |
++------------+--------------+------+-----+---------+-------+
+4 rows in set (0.00 sec)
+ add check constraint
+alter table jobs modify max_salary decimal(8,2) check(max_salary<=25000);
+
+mysql> desc jobs;
++------------+--------------+------+-----+---------+-------+
+| Field      | Type         | Null | Key | Default | Extra |
++------------+--------------+------+-----+---------+-------+
+| job_id     | int          | NO   | PRI | NULL    |       |
+| job_title  | varchar(50)  | NO   |     | NULL    |       |
+| min_salary | decimal(8,2) | YES  |     | NULL    |       |
+| max_salary | decimal(8,2) | YES  |     | NULL    |       |
++------------+--------------+------+-----+---------+-------+
+4 rows in set (0.00 sec)
+
+mysql> show create table jobs;
++-------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| Table | Create Table                                                                                                                                                                                                                                                                                                                  |
++-------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| jobs  | CREATE TABLE `jobs` (
+  `job_id` int NOT NULL,
+  `job_title` varchar(50) NOT NULL,
+  `min_salary` decimal(8,2) DEFAULT NULL,
+  `max_salary` decimal(8,2) DEFAULT NULL,
+  PRIMARY KEY (`job_id`),
+  CONSTRAINT `jobs_chk_1` CHECK ((`max_salary` <= 25000))
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci |
++-------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+1 row in set (0.00 sec)
+**********************************************************************************************************************************
+Question 4:Q4) Create job_history Table
+Write an SQL query to create a table named job_history including columns employee_id,
+start_date, end_date, job_id and department_id.
+create table job_history
+mysql> create table job_history(employee_id int,start_date date,end_date date,job_id int,department_id int);
+Query OK, 0 rows affected (1.38 sec)
+
+mysql> desc job_history;
++---------------+------+------+-----+---------+-------+
+| Field         | Type | Null | Key | Default | Extra |
++---------------+------+------+-----+---------+-------+
+| employee_id   | int  | YES  |     | NULL    |       |
+| start_date    | date | YES  |     | NULL    |       |
+| end_date      | date | YES  |     | NULL    |       |
+| job_id        | int  | YES  |     | NULL    |       |
+| department_id | int  | YES  |     | NULL    |       |
++---------------+------+------+-----+---------+-------+
+5 rows in set (0.00 sec)
+
+Question 5:
+Q5) Add UNIQUE Constraint
+Alter the countries table so that duplicate values in country_id are not allowed during insertion.
+alter table countries modify country_id int unique;
+mysql> desc countries;
++--------------+-------------+------+-----+---------+-------+
+| Field        | Type        | Null | Key | Default | Extra |
++--------------+-------------+------+-----+---------+-------+
+| country_id   | int         | YES  | UNI | NULL    |       |
+| country_name | varchar(50) | YES  |     | NULL    |       |
+| region_id    | int         | YES  |     | NULL    |       |
++--------------+-------------+------+-----+---------+--
+-----+
+3 rows in set (0.00 sec)
+
+question 6:
+Q6) Create jobs_default Table with DEFAULT Values
+Write an SQL query to create a table named jobs_default including columns job_id, job_title,
+min_salary and max_salary.
+Set default values:
+- job_title default should be blank (“”)
+- min_salary default should be 8000
+- max_salary default should be NULL
+
+create table jobs_default(job_id int,job_title varchar(50) defualt "Hr",min_salary decimal(8,2) default"8000",max_salary decimal(8,2) default null);
+mysql> desc jobs_default;
++------------+---------------+------+-----+---------+-------+
+| Field      | Type          | Null | Key | Default | Extra |
++------------+---------------+------+-----+---------+-------+
+| job_id     | int           | YES  |     | NULL    |       |
+| job_title  | varchar(50)   | YES  |     | Hr      |       |
+| min_salary | decimal(10,0) | YES  |     | 6000    |       |
+| max_salary | decimal(10,0) | YES  |     | NULL    |       |
++------------+---------------+------+-----+---------+-------+
+4 rows in set (0.00 sec)
+
+Q7) Create departments Table (Composite Primary Key)
+Create Department table with following structure:
+
+create table department(department_id decimal(4,0)not null,department_name varchar(30) not null,manager_id decimal(6,0)not null,location_id decimal(4,0));
+alter table departments add primary key(department_id,manager_id);
+mysql> desc departments;
++-----------------+--------------+------+-----+---------+-------+
+| Field           | Type         | Null | Key | Default | Extra |
++-----------------+--------------+------+-----+---------+-------+
+| department_id   | decimal(4,0) | NO   | PRI | NULL    |       |
+| department_name | varchar(30)  | NO   |     | NULL    |       |
+| manager_id      | decimal(6,0) | NO   | PRI | NULL    |       |
+| location_id     | decimal(4,0) | YES  |     | NULL    |       |
++-----------------+--------------+------+-----+---------+-------+
+4 rows in set (0.00 sec)
+
+
+Q8) Create employees Table with Normal Foreign Key
+Write an SQL query to create a table named employees including columns:
+employee_id, first_name, last_name, email, phone_number, hire_date, job_id,
+salary, commission, manager_id and department_id.
+
+create table employees(employee_id int primary key,first_name varchar(50),last_name varchar(50),emails varchar(50),phone_number int,hire_date date,job_id int,salary decimal(8,2),commision decimal(8,2),manager_id int,department_id int);
+
+alter table employees add foreign key(department_id) refernces departments(department_id);
+mysql> desc employees;
++---------------+--------------+------+-----+---------+-------+
+| Field         | Type         | Null | Key | Default | Extra |
++---------------+--------------+------+-----+---------+-------+
+| employee_id   | int          | NO   | PRI | NULL    |       |
+| first_name    | varchar(50)  | YES  |     | NULL    |       |
+| last_name     | varchar(50)  | YES  |     | NULL    |       |
+| emails        | varchar(50)  | YES  |     | NULL    |       |
+| phone_number  | int          | YES  |     | NULL    |       |
+| hire_date     | date         | YES  |     | NULL    |       |
+| job_id        | int          | YES  |     | NULL    |       |
+| salary        | decimal(8,2) | YES  |     | NULL    |       |
+| commision     | decimal(8,2) | YES  |     | NULL    |       |
+| manager_id    | int          | YES  |     | NULL    |       |
+| department_id | decimal(8,2) | YES  | MUL | NULL    |       |
++---------------+--------------+------+-----+---------+-------+
+11 rows in set (0.00 sec)
+***************************************************************************************************************************
+Q9) Composite Foreign Key Implementation
+Step 1: Create department_managers Table
+Create a table named department_managers with following structure:
+Field Name Data Type Null Key
+department_id DECIMAL(4,0) NO PRI
+manager_id DECIMAL(6,0) NO PRI
+manager_name VARCHAR(50) NO
+Composite Primary Key: (department_id, manager_id)
+Step 2: Apply Composite Foreign Key in employees Table
+Alter the employees table so that the combination (department_id, manager_id)
+must exist in department_managers(department_id, manager_id).
+
+create table department_managers(department decimal(4,0),manager_id decimal(6,0),manager_name varchar(50));
+
+1.alter table department add primary key(department_id,manager_id);
+
+2.alter table employees add constraints fk_dept_manager foreign key(department_id,manager_id)references department_managers(department_id,manager_id);
+desc employees;
++---------------+--------------+------+-----+---------+-------+
+| Field         | Type         | Null | Key | Default | Extra |
++---------------+--------------+------+-----+---------+-------+
+| employee_id   | int          | NO   | PRI | NULL    |       |
+| first_name    | varchar(50)  | YES  |     | NULL    |       |
+| last_name     | varchar(50)  | YES  |     | NULL    |       |
+| emails        | varchar(50)  | YES  |     | NULL    |       |
+| phone_number  | int          | YES  |     | NULL    |       |
+| hire_date     | date         | YES  |     | NULL    |       |
+| job_id        | int          | YES  |     | NULL    |       |
+| salary        | decimal(8,2) | YES  |     | NULL    |       |
+| commision     | decimal(8,2) | YES  |     | NULL    |       |
+| manager_id    | decimal(8,2) | YES  |     | NULL    |       |
+| department_id | decimal(8,2) | YES  | MUL | NULL    |       |
++---------------+--------------+------+-----+---------+-------+
+
+
+
+
+
+
