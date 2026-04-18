@@ -1,0 +1,234 @@
+que 1:
+create table MEMBER(member_id int,member_name varchar(50),member_address varchar(50),account_open_date date,membership_type varchar(50),fees_paid decimal(8,2),max_books_allowed int,penalty_amount decimal(8,2));
+Query OK, 0 rows affected (4.40 sec)
+mysql> desc MEMBER;
++-------------------+---------------+------+-----+---------+-------+
+| Field             | Type          | Null | Key | Default | Extra |
++-------------------+---------------+------+-----+---------+-------+
+| member_id         | int           | YES  |     | NULL    |       |
+| member_name       | varchar(30)   | YES  |     | NULL    |       |
+| member_address    | varchar(50)   | YES  |     | NULL    |       |
+| account_open_date | date          | YES  |     | NULL    |       |
+| membership_type   | varchar(20)   | YES  |     | NULL    |       |
+| fees_paid         | decimal(10,2) | YES  |     | NULL    |       |
+| max_books_allowed | int           | YES  |     | NULL    |       |
+| penalty_amount    | decimal(10,2) | YES  |     | NULL    |       |
++-------------------+---------------+------+-----+---------+-------+
+8 rows in set (0.00 sec)
+
+question 2:
+mysql> create table BOOKS(book_no int,book_name varchar(30),author_name varchar(30),cost decimal(10,2),category varchar(15));
+Query OK, 0 rows affected (0.75 sec)
+mysql> desc BOOKS;
++-------------+---------------+------+-----+---------+-------+
+| Field       | Type          | Null | Key | Default | Extra |
++-------------+---------------+------+-----+---------+-------+
+| book_no     | int           | YES  |     | NULL    |       |
+| book_name   | varchar(30)   | YES  |     | NULL    |       |
+| author_name | varchar(30)   | YES  |     | NULL    |       |
+| cost        | decimal(10,2) | YES  |     | NULL    |       |
+| category    | varchar(15)   | YES  |     | NULL    |       |
++-------------+---------------+------+-----+---------+-------+
+5 rows in set (0.00 sec)
+Q3
+create table ISSUE(lib_issue_id int,book_no int,member_id int,issue_date date,return_date date);
+Query OK, 0 rows affected (1.58 sec)
+
+mysql> desc ISSUE;
++--------------+------+------+-----+---------+-------+
+| Field        | Type | Null | Key | Default | Extra |
++--------------+------+------+-----+---------+-------+
+| lib_issue_id | int  | YES  |     | NULL    |       |
+| book_no      | int  | YES  |     | NULL    |       |
+| member_id    | int  | YES  |     | NULL    |       |
+| issue_date   | date | YES  |     | NULL    |       |
+| return_date  | date | YES  |     | NULL    |       |
++--------------+------+------+-----+---------+-------+
+5 rows in set (0.03 sec)
+
+
+Question 4:
+alter table MEMBER add primary key(member_id);
+mysql> desc MEMBER;
++-------------------+---------------+------+-----+---------+-------+
+| Field             | Type          | Null | Key | Default | Extra |
++-------------------+---------------+------+-----+---------+-------+
+| member_id         | int           | NO   | PRI | NULL    |       |
+| member_name       | varchar(30)   | YES  |     | NULL    |       |
+| member_address    | varchar(50)   | YES  |     | NULL    |       |
+| account_open_date | date          | YES  |     | NULL    |       |
+| membership_type   | varchar(20)   | YES  |     | NULL    |       |
+| fees_paid         | decimal(10,2) | YES  |     | NULL    |       |
+| max_books_allowed | int           | YES  |     | NULL    |       |
+| penalty_amount    | decimal(10,2) | YES  |     | NULL    |       |
++-------------------+---------------+------+-----+---------+-------+
+8 rows in set (0.12 sec)
+
+alter table MEMBER add constraint chk_membership check (membership_type in ('Lifetime','Annual','Half Yearly','Quarterly'));
+Query OK, 0 rows affected (1.64 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+ show create table MEMBER;
++--------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| Table  | Create Table                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
++--------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| MEMBER | CREATE TABLE `member` (
+  `member_id` int NOT NULL,
+  `member_name` varchar(30) DEFAULT NULL,
+  `member_address` varchar(50) DEFAULT NULL,
+  `account_open_date` date DEFAULT NULL,
+  `membership_type` varchar(20) DEFAULT NULL,
+  `fees_paid` decimal(10,2) DEFAULT NULL,
+  `max_books_allowed` int DEFAULT NULL,
+  `penalty_amount` decimal(10,2) DEFAULT NULL,
+  PRIMARY KEY (`member_id`),
+  CONSTRAINT `chk_membership` CHECK ((`membership_type` in (_utf8mb4'Lifetime',_utf8mb4'Annual',_utf8mb4'Half Yearly',_utf8mb4'Quarterly')))
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci |
+
+
+question 5:
+alter table MEMBER modify column member_name varchar(40);
+Query OK, 0 rows affected (0.21 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+question 6:
+
+mysql> alter table ISSUE add reference varchar(30);
+Query OK, 0 rows affected (2.70 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+question 7:
+alter table ISSUE drop column reference;
+Query OK, 0 rows affected (2.30 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+question 8:
+alter table issue raname to lib_issue
+
+question 9:
+insert into MEMBER values(2,"Richa Sharma","pune","10-12-05","Lifetime",25000,5,50),(3,"Garima Sen","Pune","2026-4-18","Annual",1000,3,Null);
+Query OK, 2 rows affected (0.15 sec)
+Records: 2  Duplicates: 0  Warnings: 0
+
+Question 10:
+insert into MEMBER values(6,"Sneha singh","Pune","2021-11-07","Annual",54000,7,60),(7,"Kalyani More","Mumbai","2022-2-12","Half yearly",5000,6,70);
+Query OK, 2 rows affected (0.15 sec)
+Records: 2  Duplicates: 0  Warnings: 0
+
+Question 11:
+alter table MEMBER modify member_name varchar(20);
+Query OK, 7 rows affected (1.89 sec)
+Records: 7  Duplicates: 0  Warnings: 0
+
+Question 12:
+alter table MEMBER add check(max_books_allowed<100);
+Query OK, 7 rows affected (1.80 sec)
+Records: 7  Duplicates: 0  Warnings: 0
+
+question 13:
+ alter table member add constraint chk_book1 check(max_books_allowed<100);
+Query OK, 7 rows affected (4.03 sec)
+Records: 7  Duplicates: 0  Warnings: 0
+
+ alter table member add constraint chk_panalty check(penalty_amount <= 1000);
+Query OK, 7 rows affected (2.14 sec)
+Records: 7  Duplicates: 0  Warnings: 0
+
+Question 14:
+
+drop table BOOKS;
+Query OK, 0 rows affected (0.40 sec)
+
+question 15:
+create table Books(book_no int primary key,book_name varchar(40)not null,author_name varchar(50),category varchar(15),check (Category IN ('System','Fiction','Database','RDBMS','Others','Science')));
+Query OK, 0 rows affected (0.56 sec)
+create table books (book_no int primary key,author_name varchar(30) not null,category varchar (20),check(category in(
+
+question 17:
+ 1
+mysql> insert into books values(101,"let us c","denis ritchie","system",450),(102,"oracle complete ref","loni","database",550),(103,"Mastering SQL","Loni","Database",250),(104,"PL SQL Ref","Scott Urman","Database",750),(105,"National Geographic","Adis Scott","Science",1000);
+Query OK, 5 rows affected (0.21 sec)
+Records: 5  Duplicates: 0  Warnings: 0
+
+question 18:
+mysql> insert into books values(106,"Angular","denis ritchie","system",450),(107,"Python","loni","database",350),(108,"BAsic SQL","Loni","Database",333),(109,"SQL Ref","danny Pandit","Database",350),(110,"National Geographic","Nora dora","Science",3000);
+Query OK, 5 rows affected (0.10 sec)
+Records: 5  Duplicates: 0  Warnings: 0
+
+question 19:
+Books:
+
+mysql> select *from books;
++---------+---------------------+---------------+----------+------+
+| book_no | book_name           | author_name   | category | cost |
++---------+---------------------+---------------+----------+------+
+|     101 | let us c            | denis ritchie | system   |  450 |
+|     102 | oracle complete ref | loni          | database |  550 |
+|     103 | Mastering SQL       | Loni          | Database |  250 |
+|     104 | PL SQL Ref          | Scott Urman   | Database |  750 |
+|     105 | National Geographic | Adis Scott    | Science  | 1000 |
+|     106 | Angular             | denis ritchie | system   |  450 |
+|     107 | Python              | loni          | database |  350 |
+|     108 | BAsic SQL           | Loni          | Database |  333 |
+|     109 | SQL Ref             | danny Pandit  | Database |  350 |
+|     110 | National Geographic | Nora dora     | Science  | 3000 |
++---------+---------------------+---------------+----------+------+
+10 rows in set (0.00 sec)
+
+Member:
+mysql> select *from member;
++-----------+-------------------+----------------+-------------------+-----------------+-----------+-------------------+----------------+
+| member_id | member_name       | member_address | account_open_date | membership_type | fees_paid | max_books_allowed | penalty_amount |
++-----------+-------------------+----------------+-------------------+-----------------+-----------+-------------------+----------------+
+|         1 | Richa Sharma      | pune           | 2010-12-05        | Lifetime        |  25000.00 |                 5 |          50.00 |
+|         2 | Richa Sharma      | pune           | 2010-12-05        | Lifetime        |  25000.00 |                 5 |          50.00 |
+|         3 | Garima Sen        | Pune           | 2026-04-18        | Annual          |   1000.00 |                 3 |           NULL |
+|         4 | Pratiksha Shewale | Karad          | 2023-05-08        | Lifetime        |  55000.00 |                 6 |          40.00 |
+|         5 | Sayal Sable       | Satara         | 2024-02-14        | Half yearly     |   3000.00 |                 4 |          60.00 |
+|         6 | Sneha singh       | Pune           | 2021-11-07        | Annual          |  54000.00 |                 7 |          60.00 |
+|         7 | Kalyani More      | Mumbai         | 2022-02-12        | Half yearly     |   5000.00 |                 6 |          70.00 |
++-----------+-------------------+----------------+-------------------+-----------------+-----------+-------------------+----------------+
+7 rows in set (0.00 sec)
+
+20)
+mysql> drop table lib_issue;
+Query OK, 0 rows affected (0.60 sec)
+
+question21:
+ alter table issue add foreign key (book_no) references books(book_no);
+Query OK, 0 rows affected (2.04 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> alter table issue add foreign key (member_id) references member(member_id);
+Query OK, 0 rows affected (1.93 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> desc issue;
++--------------+------+------+-----+---------+-------+
+| Field        | Type | Null | Key | Default | Extra |
++--------------+------+------+-----+---------+-------+
+| lib_issue_id | int  | NO   | PRI | NULL    |       |
+| book_no      | int  | YES  | MUL | NULL    |       |
+| member_id    | int  | YES  | MUL | NULL    |       |
+| issue_date   | date | YES  |     | NULL    |       |
++--------------+------+------+-----+---------+-------+
+4 rows in set (0.00 sec)
+
+question 22:
+insert into issue values(105,4,"2023-08-03");
+ERROR 1136 (21S01): Column count doesn't match value count at row 1
+
+question 23:
+mysql> delete from member where member_id=1;
+ERROR 1451 (23000): Cannot delete or update a parent row: a foreign key constraint fails (`march`.`issue`, CONSTRAINT `issue_ibfk_2` FOREIGN KEY (`member_id`) REFERENCES `member` (`member_id`))
+mysql>cannot delete due to foreign key reference in Issue table
+
+question 26:
+delete from issue where member_id=1 and issue_date<"2026-12-10";
+
+question 27:
+delete from books where category not in("database","rdbms");
+ERROR 1451 (23000): Cannot delete or update a parent row: a foreign key constraint fails (`march`.`issue`, CONSTRAINT `issue_ibfk_1` FOREIGN KEY (`book_no`) REFERENCES `books` (`book_no`))
+question 28:
+drop table books;
+drop table member;
+drop table issue;
