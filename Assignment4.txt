@@ -1,0 +1,55 @@
+question 1:
+create table EMPLOYEES1(employee_id int,first_name varchar(50),last_name varchar(40),job_id int,salary decimal(8,2),manager_id int,department_id int);
+Query OK, 0 rows affected (2.59 sec)
+
+mysql> insert into employees1 values(100,"steven","king",1,24000,200,10)
+    -> ;
+Query OK, 1 row affected (0.36 sec)
+
+question 2:
+mysql> insert into departments1 values(81,"software",400,2000),(82,"HR",401,20000),(83,"testing",402,30000);
+Query OK, 3 rows affected (0.27 sec)
+Records: 3  Duplicates: 0  Warnings: 0
+
+Question 3:
+
+mysql> insert into jobs1 values(5,"software engineer",5000,35000);
+Query OK, 1 row affected (0.11 sec)
+
+question 4:
+
+update employee1 set salary=salary+(salary*0.10);
+
+question 5:
+update jobs2 set email="not available' where dept_id=80 and commision_pct>0.20;
+mysql> select *from jobs2;
++--------+-----------+-----------------+------------+---------+---------------+
+| emp_id | emp_name  | email           | salary     | dept_id | commision_pct |
++--------+-----------+-----------------+------------+---------+---------------+
+|      1 | pratiksha | not available   |  576002400 |      80 |         10.00 |
+|      2 | sayal     | sayal@gmail.com | 1156003400 |      50 |          5.00 |
+|      3 | neha      | neha@gmail.com  | 1936004400 |      60 |         15.00 |
+|      4 | pradnya   | not available   |  100001000 |      80 |         25.00 |
++--------+-----------+-----------------+------------+---------+---------------+
+
+question 6:
+update jobs2 set email='not available' where department='purchasing';
+
+question 7:
+update jobs2 set email="not available" where commission_pct=0.10;
+
+question 8:
+update jobs2 set salary=salary+(2000) where dept_id=60;
+ 
+question 9:
+
+delete from jobs2 where salary > 5000;
+
+question 10:
+insert into jobs2 values(6,"triya","triya@flipkart",3000,20,2,"sales");
+
+question 11:
+update jobs2 set manager_id=300 where dept_id=80;
+
+question 12:
+delete from department where dept_id=20;
