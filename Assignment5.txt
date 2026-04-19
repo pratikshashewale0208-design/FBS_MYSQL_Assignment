@@ -1,0 +1,199 @@
+question 1:
+select first_name as FIRST_NAME , last_name as LAST_NAME from employeeee;
+| FIRST_NAME | LAST_NAME |
++------------+-----------+
+| John       | King      |
+| Sara       | Blake     |
+| Neha       | Ford      |
+| Mike       | Scott     |
+| Raj        | Patil     |
++------------+-----------+
+
+Question 2:
+select department_id from employeeee;
+| department_id |
++---------------+
+|            30 |
+|            30 |
+|           100 |
+|           100 |
+|            20 |
+
+Question 3:
+select *from employeeee order by first_name desc;
++--------+------------+-----------+----------------+--------------+------------+----------------+--------+---------------+------------+---------------+
+| emp_id | first_name | last_name | email          | phone_number | hire_date  | job_id         | salary | commision_pct | manager_id | department_id |
++--------+------------+-----------+----------------+--------------+------------+----------------+--------+---------------+------------+---------------+
+|    102 | Sara       | Blake     | sara@gmail.com | 9876543211   | 1987-07-20 | Shipping Clerk |   8000 |       2000.00 |        101 |            30 |
+|    105 | Raj        | Patil     | raj@gmail.com  | 9876543214   | 1987-11-25 | HR             |   7000 |       5000.00 |        101 |            20 |
+|    103 | Neha       | Ford      | neha@gmail.com | 9876543213   | 1986-03-15 | Programmer     |   9000 |          NULL |        103 |           100 |
+|    104 | Mike       | Scott     | mike@gmail.com | 9876543212   | 1988-01-10 | Manager        |  15000 |       5000.00 |        100 |           100 |
+|    101 | John       | King      | john@gmail.com | 9876543210   | 1987-06-17 | Programmer     |  12000 |       6000.00 |        100 |            30 |
++--------+------------+-----------+----------------+--------------+------------+----------------+--------+---------------+---
+
+Question 4:
+select first_name,last_name,salary,salary*0.15 as pf from employeeee;
++------------+-----------+--------+---------+
+| first_name | last_name | salary | PF      |
++------------+-----------+--------+---------+
+| John       | King      |  12000 | 1800.00 |
+| Sara       | Blake     |   8000 | 1200.00 |
+| Neha       | Ford      |   9000 | 1350.00 |
+| Mike       | Scott     |  15000 | 2250.00 |
+| Raj        | Patil     |   7000 | 1050.00 |
++------------+-----------+--------+---------+
+5 rows in set (0.05 sec)
+
+Question 5:
+select emp_id,first_name as emp_name,salary from employeeee order by salary asc;
++--------+----------+--------+
+| emp_id | Emp_name | salary |
++--------+----------+--------+
+|    105 | Raj      |   7000 |
+|    102 | Sara     |   8000 |
+|    103 | Neha     |   9000 |
+|    101 | John     |  12000 |
+|    104 | Mike     |  15000 |
++--------+----------+--------+
+5 rows in set (0.00 sec)
+question 6:
+select sum(salary) as total_salary from employeeee;
++--------------+
+| TOTAL_SALARY |
++--------------+
+|        51000 |
++--------------+
+1 row in set (0.02 sec)
+
+Question7:
+select max(salary)as heighest_salary,min(salary)as lowest_salary from employeeee;
++-----------------+---------------+
+| heighest_salary | lowest_salary |
++-----------------+---------------+
+|           15000 |          7000 |
++-----------------+---------------+
+
+Question8:
+mysql> select avg(salary) from employeeee;
++-------------+
+| avg(salary) |
++-------------+
+|  10200.0000 |
++-------------+
+1 row in set (0.00 sec
+
+Question 9:
+select count(dept_id) from employeeee;
++---------------+
+| count(emp_id) |
++---------------+
+|             5 |
++---------------+
+1 row in set (0.55 sec)
+
+
+Question 10:
+select count(distinct job_id) as job_role from employeeee;
+| job_role |
++----------+
+|        4 |
++----------+
+
+Question 11:
+select *from employeeee limit 2;
++--------+------------+-----------+----------------+--------------+------------+----------------+--------+---------------+------------+---------------+
+| emp_id | first_name | last_name | email          | phone_number | hire_date  | job_id         | salary | commision_pct | manager_id | department_id |
++--------+------------+-----------+----------------+--------------+------------+----------------+--------+---------------+------------+---------------+
+|    101 | John       | King      | john@gmail.com | 9876543210   | 1987-06-17 | Programmer     |  12000 |       6000.00 |        100 |            30 |
+|    102 | Sara       | Blake     | sara@gmail.com | 9876543211   | 1987-07-20 | Shipping Clerk |   8000 |       2000.00 |        101 |            30 |
++--------+------------+-----------+----------------+--------------+------------+----------------+--------+---------------+------------+---------------+
+Question 12:
+select first_name as employee_name,salary from employeeee where salary<9000 or salary>15000;
++---------------+--------+
+| employee_name | salary |
++---------------+--------+
+| Sara          |   8000 |
+| Neha          |   9000 |
+| Raj           |   7000 |
++---------------+--------+
+ 
+Question 13:
+select first_name as employe_name,department_id from employeeee where department_id in(30,100) order by department_id;
+| department_id | employeee_name |
++---------------+----------------+
+|            30 | John           |
+|            30 | Sara           |
+|           100 | Neha           |
+|           100 | Mike           |
+
+
+Question 14:
+select first_name as employee_name,salary from employeeee where department in(30,100) and salary>10000 or salary<15000;
+---------------+--------+
+| employee_name | salary |
++---------------+--------+
+| Sara          |   8000 |
+| Neha          |   9000 |
++---------------+--------+
+
+Question 15:
+select first_name as emp_name,hire_date from employee where year(hire_date)=1987;
+| emp_name | hire_date  |
++----------+------------+
+| John     | 1987-06-17 |
+| Sara     | 1987-07-20 |
+| Raj      | 1987-11-25 |
++----------+------------+
+
+question 16:
+select first_name from employeeee where first_name like='%b%' and first_name='%c%';
+empty set
+
+question 17:
+ select last_name,job_id as job_role,salary from employeeee where job_id in("programmer","shipping clerk") and salary not in("4500","10000","15000");
++-----------+----------------+--------+
+| last_name | job_role       | salary |
++-----------+----------------+--------+
+| King      | Programmer     |  12000 |
+| Blake     | Shipping Clerk |   8000 |
+| Ford      | Programmer     |   9000 |
++-----------+----------------+--------+
+3 rows in set (0.00 sec)
+
+Question 18:
+
+select last_name from employeeee where length(last_name)=6;
+empty set
+
+question 19:
+select last_name from employeeee where last_name like "____e%";
+| last_name |
++-----------+
+| Blake     |
++-----------+
+1 row in set (0.00 sec)
+
+Question 20:
+select job_id as designation from employeeee;
++----------------+
+| designation    |
++----------------+
+| Programmer     |
+| Shipping Clerk |
+| Programmer     |
+| Manager        |
+| HR             |
+
+
+Question 21:
+mysql> select *from employeeee where last_name in("blake","scott","king","ford");
++--------+------------+-----------+----------------+--------------+------------+----------------+--------+---------------+------------+---------------+
+| emp_id | first_name | last_name | email          | phone_number | hire_date  | job_id         | salary | commision_pct | manager_id | department_id |
++--------+------------+-----------+----------------+--------------+------------+----------------+--------+---------------+------------+---------------+
+|    101 | John       | King      | john@gmail.com | 9876543210   | 1987-06-17 | Programmer     |  12000 |       6000.00 |        100 |            30 |
+|    102 | Sara       | Blake     | sara@gmail.com | 9876543211   | 1987-07-20 | Shipping Clerk |   8000 |       2000.00 |        101 |            30 |
+|    103 | Neha       | Ford      | neha@gmail.com | 9876543213   | 1986-03-15 | Programmer     |   9000 |          NULL |        103 |           100 |
+|    104 | Mike       | Scott     | mike@gmail.com | 9876543212   | 1988-01-10 | Manager        |  15000 |       5000.00 |        100 |           100 |
++--------+------------+-----------+----------------+--------------+------------+----------------+--------+---------------+------------+---------------+
+4 rows in set (0.00 sec)
+
